@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengaluru House Price Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Bengaluru House Price Prediction</h1>
+        <p class="subtitle">Enter the property details to estimate its price.</p>
+
+        <form action="{{ url_for('predict') }}" method="POST">
+            <label for="location">Location</label>
+            <select id="location" name="location" required>
+                <option value="">Select location</option>
+                {% for location in locations %}
+                    <option value="{{ location }}">{{ location }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="total_sqft">Total area (square feet)</label>
+            <input type="number" id="total_sqft" name="total_sqft"
+                   min="1" step="any" placeholder="e.g. 1200" required>
+
+            <label for="bath">Bathrooms</label>
+            <input type="number" id="bath" name="bath"
+                   min="1" step="any" placeholder="e.g. 2" required>
+
+            <label for="bhk">BHK</label>
+            <input type="number" id="bhk" name="bhk"
+                   min="1" step="1" placeholder="e.g. 2" required>
+
+            <button type="submit">Predict House Price</button>
+        </form>
+
+        {% if prediction is defined %}
+            <section class="result">
+                <h2>Estimated Price</h2>
+                <p>₹ {{ "{:,.2f}".format(prediction) }} lakh</p>
+                <small>The estimate is based on the model and dataset.</small>
+            </section>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+    </main>
+</body>
+</html>
